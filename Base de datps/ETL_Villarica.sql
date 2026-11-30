@@ -1,29 +1,4 @@
-﻿/* =====================================================================
-   SCRIPT 3 - ETL (Extract - Transform - Load) dentro de la base Villarica
-   ---------------------------------------------------------------------
-   Requisito: haber ejecutado 01_Villarica_BD.sql y
-              02_Villarica_esquema_estrella.sql
-   Este script contiene SOLO el proceso ETL (no crea el esquema estrella)
-   y se puede ejecutar de forma independiente todas las veces que se
-   necesite: vacia las tablas estrella y las vuelve a cargar.
-
-   E (Extract)   : copia cruda de las tablas operacionales (dbo) hacia
-                   tablas de paso (staging) en el esquema [stg].
-   T (Transform) : limpieza y validacion de datos sobre el staging:
-                     - quitar espacios, tabs y espacios dobles
-                     - estandarizar mayusculas/minusculas en nombres
-                     - valores nulos -> valores por defecto
-                     - eliminar registros duplicados
-                     - estandarizar el campo estado
-                     - precios negativos -> NULL
-                     - recalcular precio_venta y subtotal incorrectos
-                     - rechazar ventas/detalles invalidos (fecha nula,
-                       empleado/metodo/producto inexistente, cantidad<=0)
-                   Todo queda registrado en [etl].[LogCalidad].
-   L (Load)      : carga dimensiones y tabla de hechos con datos limpios.
-   ===================================================================== */
-
-USE Villarica;
+﻿USE Villarica;
 GO
 
 IF SCHEMA_ID('stg') IS NULL EXEC('CREATE SCHEMA stg');
