@@ -1,14 +1,4 @@
-﻿/* =====================================================================
-   SCRIPT 2 - ESQUEMA ESTRELLA (DDL) en la base Villarica
-   ---------------------------------------------------------------------
-   Requisito: haber ejecutado 01_Villarica_BD.sql
-   Solo define la ESTRUCTURA: dimensiones y tabla de hechos (vacias).
-   La carga de datos la realiza 03_ETL_Villarica.sql
-
-   Granularidad de FactVenta: una fila por producto vendido en cada venta
-   (equivale a una fila de DetalleVenta).
-   ===================================================================== */
-
+﻿
 USE Villarica;
 GO
 
